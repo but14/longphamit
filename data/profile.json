@@ -185,7 +185,7 @@
           "vi": "DevOps & Cloud",
           "en": "DevOps & Cloud"
         },
-        "items": ["Azure", "AWS", "Docker", "CI/CD", "Git"]
+        "items": ["Azure", "Docker", "CI/CD", "Git"]
       },
       {
         "category": {
@@ -240,8 +240,8 @@
       "en": "Microsoft Certified: Power BI Data Analyst Associate - PL-300"
     },
     {
-      "vi": "Google Certificate of Completion – Elements of AI",
-      "en": "Google Certificate of Completion – Elements of AIs"
+      "vi": "Google Project Management Certificate of Completion",
+      "en": "Google Project Management Certificate of Completion"
     },
     {
       "vi": "Certified Cybersecurity Educator Professional (CCEP)",
@@ -251,15 +251,15 @@
   "research": [
     {
       "title": {
-        "vi": "Website học tập các môn lập trình cho khoa Công nghệ thông tin",
-        "en": "E-learning website for programming subjects in the Faculty of Information Technology"
+        "vi": "Nghiên cứu và xây dựng hệ thống chấm điểm lập trình tự động hỗ trợ sinh viên khoa Công nghệ thông tin tự học các học phần lập trình",
+        "en": "Research and develop an automated study point system to support information technology students in self-learning the learning settings."
       },
       "venue": {
         "vi": "Khoa Công nghệ thông tin, Học viện Hàng không Việt Nam",
         "en": "Faculty of Information Technology"
       },
-      "year": 2024,
-      "link": ""
+      "year": 2025,
+      "link": "https://fitvaa.edu.vn/Public/Science/ViewPublicRe/Khoa_Cong_Nghe_Thong_Tin_Hoc_Vien_Hang_khong_Viet_Nam/lkJHTy@989.VAA"
     }
   ],
   "contacts": {
