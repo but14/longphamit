@@ -4,16 +4,27 @@
 @import './animations.css';
 
 :root {
-  --brand: 210 100% 50%;
-  --brand-foreground: 210 100% 98%;
-  --accent: 280 100% 60%;
-  --accent-foreground: 280 100% 98%;
+  --brand: 234 58% 60%;
+  --brand-foreground: 234 100% 98%;
+  --accent: 234 58% 60%;
+  --accent-foreground: 234 100% 98%;
   --success: 142 76% 36%;
   --success-foreground: 142 100% 98%;
+
+  /* Linear Design Tokens - Purple/Indigo Vibe */
+  --linear-deep: #070609;
+  --linear-base: #0a090e;
+  --linear-elevated: #12111a;
+  --linear-surface: rgba(255, 255, 255, 0.05);
+  --linear-surface-hover: rgba(255, 255, 255, 0.08);
+  --linear-accent: #5E6AD2;
+  --linear-accent-glow: rgba(94, 106, 210, 0.3);
+  --linear-border: rgba(255, 255, 255, 0.06);
+  --linear-border-hover: rgba(255, 255, 255, 0.1);
 }
 
 html, body {
-  @apply bg-neutral-950 text-neutral-100;
+  @apply bg-[#0a090e] text-[#EDEDEF];
   font-feature-settings: "liga" 1, "calt" 1;
   scroll-behavior: smooth;
 }
@@ -22,12 +33,25 @@ html, body {
   @apply max-w-6xl mx-auto px-4;
 }
 
+.noise-overlay {
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.65' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)' opacity='0.012'/%3E%3C/svg%3E");
+}
+
+.grid-overlay {
+  background-image: linear-gradient(rgba(255, 255, 255, 0.012) 1px, transparent 1px), linear-gradient(90deg, rgba(255, 255, 255, 0.012) 1px, transparent 1px);
+  background-size: 64px 64px;
+}
+
 .card {
-  @apply bg-neutral-900/60 border border-neutral-800 rounded-2xl shadow-lg backdrop-blur-sm transition-all duration-300;
+  @apply bg-neutral-900/30 border border-white/[0.06] rounded-2xl shadow-[0_0_0_1px_rgba(255,255,255,0.06),0_2px_20px_rgba(0,0,0,0.4),0_0_40px_rgba(0,0,0,0.2)] backdrop-blur-md transition-all duration-300;
+}
+
+.card:hover {
+  @apply border-white/[0.1] shadow-[0_0_0_1px_rgba(255,255,255,0.1),0_8px_40px_rgba(0,0,0,0.5),0_0_80px_rgba(94,106,210,0.05)];
 }
 
 a {
-  @apply hover:opacity-90 transition-opacity duration-300;
+  @apply hover:text-white transition-colors duration-300;
 }
 
 /* Gradient text effect */

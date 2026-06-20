@@ -8,11 +8,10 @@ import { motion } from "framer-motion";
 import { Calendar, Clock, Tag, ArrowLeft } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
-import languages from "@/data/languages.json";
 import { notFound } from "next/navigation";
 
 export default function BlogPostPage({ params }: { params: { slug: string } }) {
-  const { language } = useLanguage();
+  const { language, t } = useLanguage();
   const [post, setPost] = useState<BlogPost | null>(null);
   const [loading, setLoading] = useState(true);
   const [mounted, setMounted] = useState(false);
@@ -40,19 +39,6 @@ export default function BlogPostPage({ params }: { params: { slug: string } }) {
   }, [params.slug]);
 
   if (!mounted) return null;
-
-  // Get translations
-  const t = (key: string) => {
-    const keys = key.split(".");
-    let value: any = languages[language as keyof typeof languages];
-
-    for (const k of keys) {
-      if (!value || !value[k]) return key;
-      value = value[k];
-    }
-
-    return value;
-  };
 
   if (loading) {
     return (

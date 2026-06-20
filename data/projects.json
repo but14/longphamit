@@ -50,8 +50,8 @@
   },
   {
   "title": {
-    "vi": "Nền tảng ERP & Hệ sinh thái Quản trị Doanh nghiệp",
-    "en": "Enterprise ERP & Digital Management Platform"
+    "vi": "Phân hệ Quản lý Nhân sự",
+    "en": "ERP Module - Human Resource Management"
   },
   "description": {
     "vi": "Nền tảng ERP được thiết kế như một hệ sinh thái phần mềm quản trị doanh nghiệp tập trung, đóng vai trò tích hợp và điều phối các hệ thống chuyển đổi số nội bộ trên một kiến trúc thống nhất. Giải pháp cho phép hợp nhất các phân hệ như nhân sự, công việc, phê duyệt, quản lý dữ liệu và quy trình vận hành vào một nền tảng duy nhất, giúp chuẩn hóa quản trị, tăng khả năng kiểm soát và tạo nền móng mở rộng để tích hợp các hệ thống cấp tập đoàn như HRM, SAP và các nền tảng số khác trong tương lai.",
@@ -97,8 +97,8 @@
   ],
   "category": "Enterprise Platform",
   "role": {
-    "vi": "Fullstack Developer / ERP Platform Engineer",
-    "en": "Fullstack Developer / ERP Platform Engineer"
+    "vi": "Fullstack Developer / Business Analyst",
+    "en": "Fullstack Developer / Business Analyst"
   }
 },
 {

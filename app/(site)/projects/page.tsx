@@ -6,11 +6,10 @@ import projects from "@/data/projects.json";
 import { motion, AnimatePresence } from "framer-motion";
 import { useLanguage } from "@/contexts/LanguageContext";
 import { useState, useEffect } from "react";
-import languages from "@/data/languages.json";
 import { Filter, Search, X } from "lucide-react";
 
 export default function Projects() {
-  const { language } = useLanguage();
+  const { language, t, getLocalizedValue } = useLanguage();
   const [mounted, setMounted] = useState(false);
   const [activeFilter, setActiveFilter] = useState("all");
   const [searchTerm, setSearchTerm] = useState("");
@@ -31,12 +30,6 @@ export default function Projects() {
     
     setCategories(["all", ...Array.from(new Set(allCategories))]);
   }, []);
-
-  // Lấy giá trị theo ngôn ngữ
-  const getLocalizedValue = (value: any) => {
-    if (!value) return "";
-    return typeof value === "object" && value[language] ? value[language] : value;
-  };
 
   // Lọc dự án khi filter hoặc search thay đổi
   useEffect(() => {
@@ -66,22 +59,9 @@ export default function Projects() {
     }
     
     setFilteredProjects(result);
-  }, [activeFilter, searchTerm, language]);
+  }, [activeFilter, searchTerm, language, getLocalizedValue]);
 
   if (!mounted) return null;
-
-  // Lấy nội dung theo ngôn ngữ
-  const t = (key: string) => {
-    const keys = key.split(".");
-    let value: any = languages[language as keyof typeof languages];
-
-    for (const k of keys) {
-      if (!value || !value[k]) return key;
-      value = value[k];
-    }
-
-    return value;
-  };
 
   // Animation variants
   const containerVariants = {
@@ -115,8 +95,12 @@ export default function Projects() {
       initial="hidden"
       animate="visible"
       variants={containerVariants}
-      className="mb-12"
+      className="w-full max-w-full mb-12 relative z-10"
     >
+      {/* Background ambient light effects */}
+      <div className="absolute top-[10%] left-[5%] w-[25vw] h-[25vw] bg-purple-500/5 rounded-full blur-[100px] pointer-events-none -z-10" />
+      <div className="absolute bottom-[10%] right-[5%] w-[30vw] h-[30vw] bg-indigo-500/5 rounded-full blur-[120px] pointer-events-none -z-10" />
+
       <Section 
         title={t("sections.projects")} 
         subtitle={t("sections.projectsSubtitle")}
@@ -134,7 +118,7 @@ export default function Projects() {
             <input
               type="text"
               placeholder={searchPlaceholder}
-              className="w-full pl-10 pr-4 py-2 bg-neutral-900/80 border border-neutral-800 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500/50 focus:border-blue-500/50 transition-all"
+              className="w-full pl-10 pr-4 py-2 bg-[#0a0a0c]/80 border border-white/10 rounded-lg focus:outline-none focus:ring-2 focus:ring-[#5E6AD2]/50 focus:border-[#5E6AD2] transition-all"
               value={searchTerm}
               onChange={(e) => setSearchTerm(e.target.value)}
             />
@@ -154,10 +138,10 @@ export default function Projects() {
             {categories.map((category, index) => (
               <motion.button
                 key={category}
-                className={`px-3 py-1 rounded-full text-sm whitespace-nowrap transition-all ${
+                className={`px-3 py-1 rounded-full text-sm whitespace-nowrap transition-all border ${
                   activeFilter === category 
-                    ? "bg-blue-500/20 border border-blue-500/40 text-blue-300" 
-                    : "bg-neutral-800/50 border border-neutral-700 text-neutral-300 hover:bg-neutral-700/50"
+                    ? "bg-[#5E6AD2]/10 border-[#5E6AD2]/40 text-[#5E6AD2]" 
+                    : "bg-white/[0.03] border-white/[0.06] text-neutral-300 hover:bg-white/[0.08]"
                 }`}
                 onClick={() => setActiveFilter(category)}
                 whileHover={{ scale: 1.05 }}

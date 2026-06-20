@@ -1,7 +1,6 @@
 "use client";
 import Image from "next/image";
-import Badge from "@/components/Badge";
-import { Github, Linkedin, Mail } from "lucide-react";
+import { Github, Linkedin, Mail, Phone, MapPin } from "lucide-react";
 import { useLanguage } from "@/contexts/LanguageContext";
 import profile from "@/data/profile.json";
 import { motion } from "framer-motion";
@@ -18,107 +17,90 @@ export default function ProfileHeader({
   const { language } = useLanguage();
 
   return (
-    <div className="grid md:grid-cols-3 gap-8 items-center">
-      {/* Avatar Column */}
-      <motion.div 
-        className="flex justify-center"
-        initial={{ opacity: 0, scale: 0.8 }}
-        animate={{ opacity: 1, scale: 1 }}
-        transition={{ duration: 0.5 }}
-      >
+    <div className="relative w-full rounded-3xl border border-white/[0.06] bg-gradient-to-b from-white/[0.04] to-white/[0.01] p-6 md:p-8 shadow-[0_0_0_1px_rgba(255,255,255,0.06)] overflow-hidden">
+      {/* Huge Background Watermark Text */}
+      <div className="absolute -left-4 -top-8 text-8xl md:text-[9rem] font-bold text-white/[0.015] select-none pointer-events-none z-0 font-sans uppercase">
+        {getProfileValue(profile.name).split(" ").pop()}
+      </div>
+
+      <div className="flex flex-col md:flex-row justify-between gap-6 relative z-10">
+        {/* Info Column */}
+        <div className="flex-grow space-y-4 max-w-xl">
+          <div className="space-y-1">
+            <h1 className="text-4xl md:text-5xl font-bold tracking-tight text-white leading-none">
+              {getProfileValue(profile.name)}
+            </h1>
+            <p className="text-lg text-emerald-400 font-medium">
+              {getProfileValue(profile.role)}
+            </p>
+          </div>
+        </div>
+
+        {/* Location display on the top-right */}
+        <div className="flex items-center gap-1.5 text-sm text-neutral-400 font-mono self-start md:text-right">
+          <MapPin size={14} className="text-emerald-400" />
+          <span>Ho Chi Minh City, VN</span>
+        </div>
+      </div>
+
+      {/* Avatar Picture Column (Floating in desktop) */}
+      <div className="flex justify-center md:absolute md:right-16 md:-top-12 md:z-20 mt-6 md:mt-0">
         <motion.div 
-          className="relative w-64 h-64 rounded-full overflow-hidden border-4 border-neutral-800 shadow-lg hover:border-blue-500 transition-colors duration-300"
-          whileHover={{ scale: 1.05, boxShadow: "0 0 25px rgba(59, 130, 246, 0.5)" }}
+          className="relative w-40 h-40 md:w-48 md:h-48 rounded-2xl overflow-hidden border border-white/10 shadow-2xl bg-neutral-900"
+          whileHover={{ scale: 1.03 }}
+          transition={{ duration: 0.3 }}
         >
-          <div className="absolute inset-0 bg-gradient-to-br from-blue-500/20 to-purple-600/20 z-10" />
+          <div className="absolute inset-0 bg-gradient-to-t from-[#050605] via-transparent to-transparent z-10 opacity-60" />
           <Image
             src={profile.avatar?.url || "/images/avatar.jpg"}
-            alt={
-              getProfileValue(profile.avatar?.alt) ||
-              getProfileValue(profile.name)
-            }
+            alt={getProfileValue(profile.name)}
             fill
-            className="object-cover"
+            className="object-cover grayscale contrast-125 brightness-95 hover:grayscale-0 transition-all duration-500"
             priority
           />
         </motion.div>
-      </motion.div>
+      </div>
 
-      {/* Info Column */}
-      <motion.div 
-        className="md:col-span-2 space-y-6"
-        initial={{ opacity: 0, x: 20 }}
-        animate={{ opacity: 1, x: 0 }}
-        transition={{ duration: 0.5, delay: 0.2 }}
-      >
-        <motion.div
-          initial={{ opacity: 0, y: -10 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.3, delay: 0.3 }}
-        >
-          <Badge text={getProfileValue(profile.role)} />
-        </motion.div>
-        
-        <motion.h1 
-          className="text-4xl md:text-5xl font-bold tracking-tight gradient-text"
-          initial={{ opacity: 0 }}
-          animate={{ opacity: 1 }}
-          transition={{ duration: 0.5, delay: 0.4 }}
-        >
-          {getProfileValue(profile.name)}
-        </motion.h1>
-        
-        <motion.p 
-          className="text-neutral-300 leading-relaxed"
-          initial={{ opacity: 0 }}
-          animate={{ opacity: 1 }}
-          transition={{ duration: 0.5, delay: 0.5 }}
-        >
-          {getProfileValue(profile.summary)}
-        </motion.p>
-        
-        <motion.div 
-          className="flex flex-wrap gap-3"
-          initial={{ opacity: 0, y: 10 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.5, delay: 0.6 }}
-        >
-          {profile.contacts.github && (
-            <motion.a
-              className="card glass px-4 py-2 inline-flex items-center gap-2 hover:bg-neutral-800/80"
-              href={profile.contacts.github}
-              target="_blank"
-              rel="noreferrer"
-              whileHover={{ scale: 1.05, y: -2 }}
-              whileTap={{ scale: 0.98 }}
-            >
-              <Github size={18} className="text-blue-400" /> {t("profile.contactLinks.github")}
-            </motion.a>
-          )}
+      {/* Contact Capsule Bar */}
+      <div className="w-full mt-8 md:mt-12 py-3 px-6 rounded-full border border-emerald-500/10 bg-[#050605]/80 backdrop-blur-md flex flex-col md:flex-row items-center justify-between gap-4 relative z-10 shadow-[inset_0_1px_0_0_rgba(255,255,255,0.05)]">
+        {/* Left Side Contacts */}
+        <div className="flex flex-col sm:flex-row items-center gap-4 sm:gap-6 text-sm text-neutral-300">
+          <a href="tel:+84909123456" className="flex items-center gap-2 hover:text-emerald-400 transition-colors">
+            <Phone size={14} className="text-emerald-400" />
+            <span>+84 (9xx) xxx-xxx</span>
+          </a>
+          <a href={`mailto:${profile.contacts.email}`} className="flex items-center gap-2 hover:text-emerald-400 transition-colors">
+            <Mail size={14} className="text-emerald-400" />
+            <span>{profile.contacts.email}</span>
+          </a>
+        </div>
+
+        {/* Right Side Socials */}
+        <div className="flex items-center gap-3">
           {profile.contacts.linkedin && (
-            <motion.a
-              className="card glass px-4 py-2 inline-flex items-center gap-2 hover:bg-neutral-800/80"
+            <a 
               href={profile.contacts.linkedin}
               target="_blank"
               rel="noreferrer"
-              whileHover={{ scale: 1.05, y: -2 }}
-              whileTap={{ scale: 0.98 }}
+              className="flex items-center gap-1.5 text-xs font-semibold px-4 py-1.5 rounded-full bg-emerald-500/10 border border-emerald-500/20 text-emerald-300 hover:bg-emerald-500/25 hover:border-emerald-500/40 transition-all shadow-[inset_0_1px_0_0_rgba(255,255,255,0.05)]"
             >
-              <Linkedin size={18} className="text-blue-400" /> {t("profile.contactLinks.linkedin")}
-            </motion.a>
+              <Linkedin size={12} />
+              <span>LinkedIn</span>
+            </a>
           )}
-          {profile.contacts.email && (
-            <motion.a
-              className="card glass px-4 py-2 inline-flex items-center gap-2 hover:bg-neutral-800/80"
-              href={`mailto:${profile.contacts.email}`}
-              whileHover={{ scale: 1.05, y: -2 }}
-              whileTap={{ scale: 0.98 }}
+          {profile.contacts.github && (
+            <a 
+              href={profile.contacts.github}
+              target="_blank"
+              rel="noreferrer"
+              className="flex items-center gap-1.5 text-xs font-semibold px-4 py-1.5 rounded-full bg-white/[0.04] border border-white/[0.08] text-neutral-300 hover:bg-white/[0.08] hover:text-white transition-all shadow-[inset_0_1px_0_0_rgba(255,255,255,0.05)]"
             >
-              <Mail size={18} className="text-blue-400" /> {t("profile.contactLinks.email")}
-            </motion.a>
+              <Github size={12} />
+              <span>GitHub</span>
+            </a>
           )}
-        </motion.div>
-      </motion.div>
+        </div>
+      </div>
     </div>
   );
 }

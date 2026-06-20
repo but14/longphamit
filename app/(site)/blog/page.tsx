@@ -7,10 +7,9 @@ import BlogCard from "@/components/BlogCard";
 import Section from "@/components/Section";
 import { motion, AnimatePresence } from "framer-motion";
 import { Search, Tag, X } from "lucide-react";
-import languages from "@/data/languages.json";
 
 export default function BlogPage() {
-  const { language } = useLanguage();
+  const { language, t } = useLanguage();
   const [posts, setPosts] = useState<BlogPost[]>([]);
   const [filteredPosts, setFilteredPosts] = useState<BlogPost[]>([]);
   const [tags, setTags] = useState<string[]>([]);
@@ -72,19 +71,6 @@ export default function BlogPage() {
   }, [posts, activeTag, searchTerm, language]);
 
   if (!mounted) return null;
-
-  // Get translations
-  const t = (key: string) => {
-    const keys = key.split(".");
-    let value: any = languages[language as keyof typeof languages];
-
-    for (const k of keys) {
-      if (!value || !value[k]) return key;
-      value = value[k];
-    }
-
-    return value;
-  };
 
   const searchPlaceholder =
     language === "vi"

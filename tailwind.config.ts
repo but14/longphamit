@@ -16,9 +16,30 @@ const config: Config = {
         success: {
           DEFAULT: "hsl(var(--success))",
           foreground: "hsl(var(--success-foreground))"
+        },
+        linear: {
+          deep: '#070609',
+          base: '#0a090e',
+          elevated: '#12111a',
+          surface: 'rgba(255, 255, 255, 0.05)',
+          'surface-hover': 'rgba(255, 255, 255, 0.08)',
+          accent: '#5E6AD2',
+          'accent-bright': '#6872D9',
         }
       },
       keyframes: {
+        'float-blob-1': {
+          '0%, 100%': { transform: 'translate(0px, 0px) scale(1)' },
+          '50%': { transform: 'translate(40px, -60px) scale(1.1)' }
+        },
+        'float-blob-2': {
+          '0%, 100%': { transform: 'translate(0px, 0px) scale(1.1)' },
+          '50%': { transform: 'translate(-40px, 50px) scale(0.9)' }
+        },
+        'float-blob-3': {
+          '0%, 100%': { transform: 'translate(0px, 0px) scale(1)' },
+          '50%': { transform: 'translate(50px, 40px) scale(0.95)' }
+        },
         float: {
           '0%, 100%': { transform: 'translateY(0)' },
           '50%': { transform: 'translateY(-8px)' }
@@ -54,6 +75,9 @@ const config: Config = {
         }
       },
       animation: {
+        'blob-1': 'float-blob-1 15s ease-in-out infinite',
+        'blob-2': 'float-blob-2 18s ease-in-out infinite',
+        'blob-3': 'float-blob-3 12s ease-in-out infinite',
         float: 'float 4s ease-in-out infinite',
         pulse: 'pulse 2s cubic-bezier(0.4, 0, 0.6, 1) infinite',
         shimmer: 'shimmer 2s linear infinite',

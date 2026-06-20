@@ -37,21 +37,27 @@ export const metadata = {
 export default function RootLayout({ children }: { children: ReactNode }) {
   return (
     <html lang="vi" className={inter.variable}>
-      <body className="bg-neutral-950 text-neutral-200 selection:bg-blue-500/30 selection:text-white">
-        <div className="fixed inset-0 -z-10">
-          {/* Background gradient effect */}
-          <div className="absolute top-0 left-1/4 w-96 h-96 bg-blue-500/10 rounded-full blur-3xl" />
-          <div className="absolute bottom-1/4 right-1/3 w-64 h-64 bg-purple-500/10 rounded-full blur-3xl" />
-          <div className="absolute bottom-0 left-1/3 w-80 h-80 bg-green-500/5 rounded-full blur-3xl" />
-          
-          {/* Subtle grid pattern */}
-          <div className="absolute inset-0 bg-[url('/images/grid.svg')] bg-repeat opacity-5" />
+      <body className="bg-[#050605] text-[#EDEDEF] selection:bg-[#10B981]/30 selection:text-white">
+        <div className="fixed inset-0 -z-10 overflow-hidden bg-[#050605]">
+          {/* Base radial gradient */}
+          <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_top,#062010_0%,#050605_60%,#020302_100%)]" />
+
+          {/* Grid overlay */}
+          <div className="absolute inset-0 grid-overlay" />
+
+          {/* Floating Blobs (Atmospheric Ambient Lights) */}
+          <div className="absolute -top-40 left-1/2 -translate-x-1/2 w-[900px] h-[500px] bg-[#10B981]/12 rounded-full blur-[150px] animate-blob-1 pointer-events-none" />
+          <div className="absolute top-1/3 -left-40 w-[600px] h-[600px] bg-[#047857]/6 rounded-full blur-[120px] animate-blob-2 pointer-events-none" />
+          <div className="absolute top-2/3 -right-40 w-[500px] h-[500px] bg-[#059669]/5 rounded-full blur-[100px] animate-blob-3 pointer-events-none" />
+
+          {/* Noise Texture */}
+          <div className="absolute inset-0 noise-overlay opacity-[0.8] pointer-events-none" />
         </div>
 
         <LanguageProvider>
           <div className="min-h-screen flex flex-col">
             <Navbar />
-            <main className="container max-w-6xl mx-auto px-4 py-10 flex-grow">
+            <main className="w-full max-w-[1750px] mx-auto px-4 py-6 md:py-10 flex-grow">
               {children}
             </main>
             <Footer />
