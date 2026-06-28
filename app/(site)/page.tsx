@@ -32,7 +32,7 @@ const translations = {
   vi: {
     hero: {
       greeting: "Xin chào, tôi là",
-      role: "Kỹ sư Phần mềm & Chuyên gia Tích hợp ERP",
+      role: "Software Engineer & Business Analyst",
       available: "Sẵn sàng cho dự án freelance",
       about: "Là một Kỹ sư phần mềm Fullstack, tôi đam mê dùng công nghệ giải quyết các bài toán thực tế của doanh nghiệp. Chuyên thiết kế hệ thống RESTful API hiệu năng cao, chú trọng Clean Architecture, tối ưu hóa quy trình ERP và tích hợp sâu rộng các nền tảng như SAP, M365.",
       cv: "Tải CV Cá Nhân",
@@ -81,7 +81,7 @@ const translations = {
   en: {
     hero: {
       greeting: "Hello, I'm",
-      role: "Software Engineer & ERP Integration Specialist",
+      role: "Software Engineer & Business Analyst",
       available: "Available for freelance projects",
       about: "Result-oriented Software Engineer with hands-on experience in developing enterprise-grade applications. Specialized in Fullstack Development with the .NET ecosystem, optimizing ERP workflows, and integrating SAP and Microsoft 365.",
       cv: "Download CV / Resume",
@@ -290,7 +290,7 @@ export default function Home() {
                 {language === "vi" ? "Dự án" : "Projects"}
               </a>
               <a href="/selected-projects" className="px-3 py-1.5 rounded-lg text-xs font-medium text-neutral-400 hover:text-white hover:bg-white/[0.03] transition-colors">
-                {language === "vi" ? "Dự án tiêu biểu" : "Selected Projects"}
+                {language === "vi" ? "Tiêu biểu" : "Selected"}
               </a>
             </div>
 

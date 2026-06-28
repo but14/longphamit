@@ -20,13 +20,11 @@ export default function Navbar() {
       { href: "/", label: "Giới thiệu" },
       { href: "/projects", label: "Dự án" },
       { href: "/selected-projects", label: "Dự án tiêu biểu" },
-      { href: "/blog", label: "Blog" },
     ],
     en: [
       { href: "/", label: "About" },
       { href: "/projects", label: "Projects" },
       { href: "/selected-projects", label: "Selected Projects" },
-      { href: "/blog", label: "Blog" },
     ],
   };
 
