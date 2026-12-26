@@ -2,7 +2,7 @@ import { defineType, defineField } from 'sanity'
 
 export const blogPost = defineType({
   name: 'post',
-  title: 'Blog Post',
+  title: 'Bài viết blog',
   type: 'document',
   fields: [
     defineField({
@@ -20,7 +20,7 @@ export const blogPost = defineType({
       title: 'Slug',
       type: 'slug',
       options: {
-        source: 'title.en',
+        source: (doc) => (doc.title as { en?: string; vi?: string } | undefined)?.en || (doc.title as { vi?: string } | undefined)?.vi || '',
         maxLength: 96,
       },
       validation: (Rule) => Rule.required(),
@@ -177,10 +177,10 @@ export const blogPost = defineType({
     }),
     defineField({
       name: 'isDraft',
-      title: 'Draft',
+      title: 'Ẩn khỏi website',
       type: 'boolean',
-      description: 'Set to true to hide from public',
-      initialValue: true,
+      description: 'Bật để ẩn bài đã xuất bản. Bản nháp trong Studio luôn được giữ riêng.',
+      initialValue: false,
     }),
   ],
   preview: {

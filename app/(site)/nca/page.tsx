@@ -13,6 +13,7 @@ import {
   AlertTriangle
 } from "lucide-react";
 import { useLanguage } from "@/contexts/LanguageContext";
+import { usePortfolio } from "@/contexts/PortfolioContext";
 import SpotlightCard from "@/components/SpotlightCard";
 
 const translations = {
@@ -70,6 +71,7 @@ const translations = {
 
 export default function NCAProfilePage() {
   const { language } = useLanguage();
+  const { name } = usePortfolio();
   const [mounted, setMounted] = useState(false);
 
   useEffect(() => {
@@ -120,7 +122,7 @@ export default function NCAProfilePage() {
                   <span className="text-[10px] font-mono text-emerald-400 font-bold uppercase tracking-widest bg-emerald-500/10 px-2 py-0.5 rounded-full border border-emerald-500/20">
                     {t.badgeMember}
                   </span>
-                  <h1 className="text-2xl font-bold text-white mt-1">Phạm Nguyễn Hoàng Long</h1>
+                  <h1 className="text-2xl font-bold text-white mt-1">{name[language]}</h1>
                 </div>
               </div>
 

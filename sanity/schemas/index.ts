@@ -1,3 +1,4 @@
-import { blogPost } from './blogPost'
+import { blogPost } from "./blogPost";
+import { portfolioSchema } from "./portfolio";
 
-export const schemaTypes = [blogPost]
+export const schemaTypes = [portfolioSchema, blogPost];

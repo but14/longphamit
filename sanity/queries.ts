@@ -1,4 +1,5 @@
-import { client } from './client'
+import { client as sanityClient } from './client'
+const client = sanityClient.withConfig({ perspective: 'published' })
 
 export interface BlogPost {
   _id: string
@@ -16,7 +17,8 @@ export interface BlogPost {
     en: string
   }
   coverImage?: {
-    asset: {
+    url?: string
+    asset?: {
       url: string
     }
     alt?: string
@@ -56,7 +58,7 @@ export async function getAllPosts(): Promise<BlogPost[]> {
 // Fetch a single blog post by slug
 export async function getPostBySlug(slug: string): Promise<BlogPost | null> {
   return client.fetch(
-    `*[_type == "post" && slug.current == $slug][0] {
+    `*[_type == "post" && slug.current == $slug && isDraft != true][0] {
       _id,
       _createdAt,
       _updatedAt,

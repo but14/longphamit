@@ -1,7 +1,7 @@
 "use client";
 
 import { PortableText } from "@portabletext/react";
-import Image from "next/image";
+
 import { Prism as SyntaxHighlighter } from "react-syntax-highlighter";
 import { oneDark } from "react-syntax-highlighter/dist/cjs/styles/prism";
 
@@ -21,11 +21,11 @@ const components = {
       
       return (
         <div className="my-8 rounded-lg overflow-hidden">
-          <Image
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img
             src={imageUrl}
             alt={value.alt || "Blog image"}
-            width={800}
-            height={450}
+            loading="lazy"
             className="w-full h-auto"
           />
           {value.alt && (
@@ -54,17 +54,17 @@ const components = {
     },
   },
   block: {
-    h1: ({ children }: any) => (
-      <h1 className="text-4xl font-bold mt-12 mb-6 text-white">{children}</h1>
+    h1: ({ children, value }: any) => (
+      <h1 id={value?._key ? `section-${value._key}` : undefined} className="text-4xl font-bold mt-12 mb-6 text-white">{children}</h1>
     ),
-    h2: ({ children }: any) => (
-      <h2 className="text-3xl font-bold mt-10 mb-5 text-white">{children}</h2>
+    h2: ({ children, value }: any) => (
+      <h2 id={value?._key ? `section-${value._key}` : undefined} className="text-3xl font-bold mt-10 mb-5 text-white">{children}</h2>
     ),
-    h3: ({ children }: any) => (
-      <h3 className="text-2xl font-semibold mt-8 mb-4 text-white">{children}</h3>
+    h3: ({ children, value }: any) => (
+      <h3 id={value?._key ? `section-${value._key}` : undefined} className="text-2xl font-semibold mt-8 mb-4 text-white">{children}</h3>
     ),
-    h4: ({ children }: any) => (
-      <h4 className="text-xl font-semibold mt-6 mb-3 text-white">{children}</h4>
+    h4: ({ children, value }: any) => (
+      <h4 id={value?._key ? `section-${value._key}` : undefined} className="text-xl font-semibold mt-6 mb-3 text-white">{children}</h4>
     ),
     normal: ({ children }: any) => (
       <p className="text-neutral-300 leading-relaxed mb-6">{children}</p>

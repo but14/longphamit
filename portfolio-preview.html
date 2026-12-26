@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="vi">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Phạm Nguyễn Hoàng Long · Bản xem trước</title>
+<style>
+  * { box-sizing: border-box }
+  body { margin: 0; background: #f3f5f4; color: #202925; font: 16px/1.65 system-ui, sans-serif }
+  .layout { width: min(1190px, calc(100% - 40px)); margin: 48px auto; display: grid; grid-template-columns: 220px minmax(0, 1fr) 205px; gap: 24px; align-items: start }
+  .card { background: #fff; border: 1px solid #dce4df; border-radius: 12px; padding: 24px }
+  .intro { padding: clamp(24px, 5vw, 48px) }
+  img { display: block; width: 74px; height: 74px; object-fit: cover; border-radius: 50%; margin-bottom: 16px }
+  h1, h2, p { margin: 0 0 14px }
+  h1 { font: 700 clamp(32px, 4vw, 48px)/1.08 Georgia, serif; letter-spacing: -.035em }
+  h2 { font-size: 19px }
+  a { color: #176343; text-underline-offset: 3px }
+  nav { display: grid; gap: 10px; margin-top: 24px }
+  .muted { color: #52615a; font-size: .9rem }
+  .links { display: flex; flex-wrap: wrap; gap: 8px 18px }
+  section { border-top: 1px solid #dce4df; padding-top: 22px; margin-top: 24px }
+  ul { margin: 0; padding-left: 20px }
+  li + li { margin-top: 8px }
+  .tags { display: flex; flex-wrap: wrap; gap: 8px }
+  .tags span { background: #edf4ef; border-radius: 5px; padding: 3px 8px; font-size: .85rem }
+  @media (max-width: 980px) {
+    .layout { grid-template-columns: 185px minmax(0, 1fr) }
+    .topics { grid-column: 2 }
+  }
+  @media (max-width: 640px) {
+    .layout { width: calc(100% - 24px); margin: 12px auto; display: flex; flex-direction: column; gap: 12px }
+    .card { width: 100% }
+    nav { display: flex; flex-wrap: wrap; margin-top: 14px }
+  }
+</style>
+<div class="layout">
+  <aside class="card">
+    <img src="public/images/avatar.jpg" alt="Ảnh đại diện của Phạm Nguyễn Hoàng Long">
+    <strong>Phạm Nguyễn Hoàng Long</strong>
+    <p class="muted">Software Engineer &amp; Business Analyst</p>
+    <nav aria-label="Điều hướng">
+      <a href="#gioi-thieu">Giới thiệu</a>
+      <a href="#du-an">Dự án</a>
+      <a href="#bai-viet">Bài viết</a>
+      <a href="public/files/CV_PhamNguyenHoangLong.pdf">CV</a>
+    </nav>
+  </aside>
+  <main class="card intro" id="gioi-thieu">
+    <h1>Xin chào, mình là Long</h1>
+    <p>Mình là Software Engineer và Business Analyst, tập trung vào phát triển ứng dụng full-stack, phân tích nghiệp vụ và triển khai hệ thống ERP.</p>
+    <p>Mình làm việc với .NET, Next.js và Flutter, đồng thời tích hợp ERP với SAP S/4HANA và Microsoft 365.</p>
+    <div class="links">
+      <a href="public/files/CV_PhamNguyenHoangLong.pdf">Xem CV</a>
+      <a href="#du-an">Xem dự án</a>
+      <a href="#bai-viet">Đọc blog</a>
+    </div>
+    <section id="du-an">
+      <h2>Dự án tiêu biểu</h2>
+      <ul>
+        <li><strong>ERP Core Ecosystem</strong> · Phát triển các tính năng full-stack cho hệ thống ERP.</li>
+        <li><strong>Digital ID</strong> · Tính năng định danh số trên Flutter.</li>
+        <li><strong>Competency Assessment</strong> · Tính năng đánh giá năng lực trên Moodle.</li>
+      </ul>
+    </section>
+    <section id="bai-viet">
+      <h2>Bài viết mới</h2>
+      <p class="muted">Khu vực hiển thị bài viết từ blog hiện có.</p>
+    </section>
+  </main>
+  <aside class="card topics" aria-labelledby="topics">
+    <h2 id="topics">Chủ đề</h2>
+    <div class="tags"><span>ERP</span><span>.NET</span><span>Next.js</span><span>Flutter</span><span>SAP</span><span>Business Analysis</span></div>
+  </aside>
+</div>
+</html>
